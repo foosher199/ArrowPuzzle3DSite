@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ColorfulArrow3DPuzzle is a 3D cube puzzle adventure. Tap by arrow direction, beat the clock, and conquer every stage." />
+  <meta name="keywords" content="ColorfulArrow3DPuzzle, 3D puzzle, cube game, iPhone puzzle game, App Store puzzle game" />
+  <meta property="og:title" content="ColorfulArrow3DPuzzle | Official Game Site" />
+  <meta property="og:description" content="Tap cubes by arrow direction, use Shuffle and Bomb boosters, and beat the countdown in a colorful 3D puzzle challenge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://apps.apple.com/us/app/colorfularrow3dpuzzle/id6765600798" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ColorfulArrow3DPuzzle | Official Game Site" />
+  <meta name="twitter:description" content="Fast, satisfying 3D cube puzzles with strategic taps and timer pressure." />
+  <title>ColorfulArrow3DPuzzle | Official Game Site</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-2: #ffffff;
+      --panel: #ffffff;
+      --line: #e5e7eb;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --violet-soft: #ede9fe;
+      --pink-soft: #ffe4f5;
+      --green-soft: #dcfce7;
+      --green: #15803d;
+      --focus: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "Segoe UI", Roboto, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg), var(--bg-2));
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      z-index: 99;
+    }
+
+    .skip-link:focus { top: 10px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 1.08rem;
+    }
+
+    .menu {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      align-items: center;
+    }
+
+    .menu a { padding: 6px 0; }
+
+    .menu .menu-cta {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hero-wrap {
+      background: linear-gradient(120deg, #eff6ff 0%, #f5f3ff 48%, #ffffff 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      margin-top: 24px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero {
+      padding: 56px 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      background: var(--blue-soft);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin-top: 18px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+    }
+
+    .cta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: #ffffff;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-ghost {
+      border-color: #cbd5e1;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .hero-media {
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      padding: 14px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    section { padding: 34px 0 10px; }
+
+    .title {
+      margin: 0 0 10px;
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 74ch;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--blue);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .shot {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .shot-visual {
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .shot-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-info {
+      padding: 12px;
+    }
+
+    .shot-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .feature {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--panel);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 1.03rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .booster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .booster {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .booster-top {
+      padding: 26px 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .booster-shuffle { background: var(--blue-soft); color: #1e3a8a; }
+    .booster-bomb { background: var(--pink-soft); color: #9d174d; }
+    .booster-timer { background: var(--green-soft); color: #166534; }
+
+    .booster p {
+      margin: 0;
+      padding: 12px 14px 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stage {
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .stage small {
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .stage h4 {
+      margin: 8px 0 6px;
+      font-size: 1rem;
+    }
+
+    .stage p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .final-call {
+      margin-top: 20px;
+      border: 1px solid #bbf7d0;
+      background: var(--green-soft);
+      border-radius: 14px;
+      padding: 16px;
+      color: var(--green);
+      font-size: 0.96rem;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .detail-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .detail-list li { margin: 6px 0; }
+
+    footer {
+      margin-top: 30px;
+      padding: 20px 0 34px;
+      border-top: 1px solid #e2e8f0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .gallery,
+      .features,
+      .booster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .details,
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .menu {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .hero-wrap { border-radius: 16px; }
+      .hero { padding: 40px 18px; }
+      .gallery,
+      .features,
+      .loop,
+      .booster-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="logo">COLORFUL ARROW 3D PUZZLE</div>
+      <nav class="menu">
+        <a href="#gallery">Gallery</a>
+        <a href="#features">Features</a>
+        <a href="#playloop">Play Loop</a>
+        <a href="#download">Download</a>
+        <a class="menu-cta" href="https://apps.apple.com/us/app/colorfularrow3dpuzzle/id6765600798" target="_blank" rel="noopener noreferrer">App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    <div class="hero-wrap">
+      <section class="hero" id="top">
+        <div>
+          <h1>ColorfulArrow3DPuzzle</h1>
+          <p class="lead">
+            ColorfulArrow3DPuzzle is a fast and satisfying 3D challenge.
+            Every cube has an arrow, every tap changes the board, and every second counts.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/colorfularrow3dpuzzle/id6765600798" target="_blank" rel="noopener noreferrer" aria-label="Download ColorfulArrow3DPuzzle on App Store">
+              Play on App Store
+            </a>
+            <a class="btn btn-ghost" href="#gallery">See Gameplay Screens</a>
+          </div>
+        </div>
+
+        <aside class="hero-media" aria-label="Hero visual placeholder">
+          <img src="./logo.png" alt="ColorfulArrow3DPuzzle gameplay hero screenshot" />
+        </aside>
+      </section>
+    </div>
+
+    <section>
+      <div class="stats">
+        <div class="stat">
+          <b>3D Boards</b>
+          <span>Rotate and read every angle</span>
+        </div>
+        <div class="stat">
+          <b>Timer Rush</b>
+          <span>Race before time hits zero</span>
+        </div>
+        <div class="stat">
+          <b>Shuffle + Bomb</b>
+          <span>Recover when the board locks</span>
+        </div>
+        <div class="stat">
+          <b>Handcrafted Stages</b>
+          <span>Progressive puzzle depth</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 class="title">Gameplay Gallery</h2>
+      <p class="subtitle">
+        Three key gameplay moments are enough to show the core experience clearly.
+      </p>
+      <div class="gallery">
+        <article class="shot">
+          <div class="shot-visual">
+            <img src="./1.png" alt="Gameplay screenshot 1" />
+          </div>
+          <div class="shot-info"><p>Opening board and first tactical choices.</p></div>
+        </article>
+        <article class="shot">
+          <div class="shot-visual">
+            <img src="./2.png" alt="Gameplay screenshot 2" />
+          </div>
+          <div class="shot-info"><p>Dense layout with multiple blocked arrows.</p></div>
+        </article>
+        <article class="shot">
+          <div class="shot-visual">
+            <img src="./3.png" alt="Gameplay screenshot 3" />
+          </div>
+          <div class="shot-info"><p>Clean chain clear after a perfect sequence.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="title">Enter the Puzzle Arena</h2>
+      <p class="subtitle">
+        Easy to pick up, hard to put down. Build momentum with smart taps, recover with boosters, and clear the entire structure.
+      </p>
+      <div class="features">
+        <article class="feature">
+          <h3>Arrow-Based Strategy</h3>
+          <p>Cubes only launch in their arrow direction, so order matters more than random tapping.</p>
+        </article>
+        <article class="feature">
+          <h3>Progressive Challenge</h3>
+          <p>Layouts become denser and trickier as you move deeper into the level journey.</p>
+        </article>
+        <article class="feature">
+          <h3>Satisfying Feedback</h3>
+          <p>Clean visuals, responsive controls, and smooth effects make every correct move rewarding.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="boosters">
+      <h2 class="title">Power-Up Toolkit</h2>
+      <p class="subtitle">Three ways to turn a difficult board into a comeback run.</p>
+      <div class="booster-grid">
+        <article class="booster">
+          <div class="booster-top booster-shuffle">Shuffle</div>
+          <p>Re-roll cube directions to open new exits when the board becomes too tight.</p>
+        </article>
+        <article class="booster">
+          <div class="booster-top booster-bomb">Bomb</div>
+          <p>Break outer layers instantly and create fresh space for follow-up moves.</p>
+        </article>
+        <article class="booster">
+          <div class="booster-top booster-timer">Time Boost</div>
+          <p>When the countdown is critical, gain extra time and fight for the clear.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="playloop">
+      <h2 class="title">The Core Play Loop</h2>
+      <p class="subtitle">Four beats, one goal: clear all cubes before the countdown ends.</p>
+      <div class="loop">
+        <article class="stage">
+          <small>PHASE 01</small>
+          <h4>Scan</h4>
+          <p>Rotate the structure and locate cubes with open paths.</p>
+        </article>
+        <article class="stage">
+          <small>PHASE 02</small>
+          <h4>Strike</h4>
+          <p>Tap to launch cubes and carve out space for the next move.</p>
+        </article>
+        <article class="stage">
+          <small>PHASE 03</small>
+          <h4>Adapt</h4>
+          <p>Trigger Shuffle or Bomb when the board starts to lock up.</p>
+        </article>
+        <article class="stage">
+          <small>PHASE 04</small>
+          <h4>Conquer</h4>
+          <p>Finish the board, beat the clock, and unlock the next challenge.</p>
+        </article>
+      </div>
+      <p class="final-call">
+        Every level is a small tactical battle: read the board, commit to a sequence, and trust your puzzle instincts.
+      </p>
+    </section>
+
+    <section id="download">
+      <h2 class="title">Ready to Play?</h2>
+      <p class="subtitle">
+        Download ColorfulArrow3DPuzzle on iPhone and iPad, then start your first 3D cube challenge.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/colorfularrow3dpuzzle/id6765600798" target="_blank" rel="noopener noreferrer" aria-label="Get ColorfulArrow3DPuzzle on App Store">
+          Download on App Store
+        </a>
+      </div>
+    </section>
+
+    <section id="about-app">
+      <h2 class="title">App Information</h2>
+      <p class="subtitle">
+        Built for puzzle players looking for fast sessions, strategic depth, and clean mobile controls.
+      </p>
+      <div class="details">
+        <article class="detail-card">
+          <h3 style="margin:0 0 10px;">Quick Facts</h3>
+          <ul class="detail-list">
+            <li>Category: Puzzle</li>
+            <li>Platforms: iPhone and iPad</li>
+            <li>Language: English</li>
+            <li>Age Rating: 4+</li>
+            <li>App Size: 40 MB</li>
+          </ul>
+        </article>
+        <article class="detail-card">
+          <h3 style="margin:0 0 10px;">Player-Friendly Notes</h3>
+          <ul class="detail-list">
+            <li>No complicated controls: tap, rotate, solve.</li>
+            <li>Designed for short and satisfying sessions.</li>
+            <li>Data Not Collected (as listed on App Store).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 ColorfulArrow3DPuzzle. All rights reserved.
+    <div class="footer-links">
+      <a href="https://apps.apple.com/us/app/colorfularrow3dpuzzle/id6765600798" target="_blank" rel="noopener noreferrer">App Store Listing</a>
+      <a href="#top">Back to Top</a>
+    </div>
+  </footer>
+</body>
+</html>
